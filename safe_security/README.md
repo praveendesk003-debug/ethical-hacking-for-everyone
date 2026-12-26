@@ -10,6 +10,8 @@ This folder contains small Python examples for learning defensive security ideas
 | Password generator | Generate a random password on your own computer | No |
 | File hash | Check whether a local file matches a known SHA-256 value | No |
 | Header review | Understand common protective web response headers from a saved text file | No |
+| Cookie review | Review common attributes in copied cookie text | No |
+| Access-control example | See how fictional roles get different permissions | No |
 | Sign-in log summary | Count failed sign-ins in a local CSV file | No |
 
 ## Requirements
@@ -20,6 +22,8 @@ Python 3.10 or newer. From the repository folder, run a script with Python's mod
 python -m safe_security.urls.inspect_url https://example.com/login
 python -m safe_security.passwords.generate_password
 python -m safe_security.web.check_headers safe_security/examples/response_headers.txt
+python -m safe_security.web.inspect_cookie "session=example; Path=/; SameSite=Lax"
+python -m safe_security.access_control.role_permissions
 python -m safe_security.logs.summarize_auth_log
 python -m safe_security.files.hash_file safe_security/examples/response_headers.txt
 ~~~
