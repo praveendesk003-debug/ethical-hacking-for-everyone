@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a32">
+  <meta name="description" content="A no-code, beginner-friendly introduction to web security and ethical hacking.">
+  <title>Safe Start — Ethical Hacking for Everyone</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102a32;
+      --muted: #52666b;
+      --paper: #f5f7f2;
+      --card: #ffffff;
+      --line: #dce5df;
+      --green: #b9f28b;
+      --green-dark: #164c42;
+      --blue: #d8eef1;
+      --gold: #ffe9af;
+      --rose: #ffe0da;
+      --shadow: 0 16px 48px rgba(16, 42, 50, .09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    a { color: #0c6255; text-underline-offset: .18em; }
+    a:hover { color: #083c35; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    header { background: var(--ink); color: white; }
+    .topbar { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: white; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--green); color: var(--ink); font-weight: 900; }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { color: #d4e6e2; text-decoration: none; font-size: .92rem; }
+    nav a:hover { color: var(--green); }
+    .hero { padding: 76px 0 84px; background: radial-gradient(ellipse at 82% 12%, rgba(185,242,139,.18), transparent 31%), var(--ink); color: white; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 52px; align-items: center; }
+    .eyebrow { color: var(--green); text-transform: uppercase; font-size: .76rem; letter-spacing: .14em; font-weight: 800; }
+    h1 { max-width: 760px; margin: 14px 0 18px; font-size: clamp(2.5rem, 6vw, 4.65rem); line-height: 1.02; letter-spacing: -.065em; }
+    .hero p { max-width: 650px; color: #d4e6e2; font-size: 1.13rem; }
+    .actions { display: flex; align-items: center; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+    .button { border: 0; border-radius: 999px; padding: 13px 19px; display: inline-flex; align-items: center; justify-content: center; background: var(--green); color: var(--ink); font-weight: 800; text-decoration: none; cursor: pointer; }
+    .button:hover { background: #d2ffae; color: var(--ink); }
+    .button.secondary { background: transparent; border: 1px solid #799091; color: white; }
+    .button.secondary:hover { border-color: var(--green); color: var(--green); }
+    .hero-card { border: 1px solid rgba(255,255,255,.18); border-radius: 22px; padding: 25px; background: rgba(255,255,255,.07); }
+    .hero-card h2 { margin: 0 0 16px; font-size: 1.05rem; }
+    .promise { display: flex; gap: 12px; padding: 12px 0; color: #e2eeeb; border-top: 1px solid rgba(255,255,255,.12); }
+    .promise span { color: var(--green); font-weight: 900; }
+    main { padding: 64px 0 84px; }
+    section { scroll-margin-top: 24px; margin-bottom: 76px; }
+    .section-head { max-width: 720px; margin-bottom: 26px; }
+    .kicker { color: #0e7665; font-size: .78rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 7px 0 10px; font-size: clamp(1.8rem, 3.5vw, 2.55rem); line-height: 1.13; letter-spacing: -.045em; }
+    .section-head p, .lead { color: var(--muted); font-size: 1.05rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 23px; box-shadow: 0 3px 12px rgba(16,42,50,.025); }
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: -.02em; }
+    .card p { margin: 0; color: var(--muted); }
+    .number { width: 34px; height: 34px; margin-bottom: 13px; display: grid; place-items: center; border-radius: 11px; background: var(--blue); color: var(--ink); font-weight: 850; }
+    .note { border-left: 4px solid #0e7665; border-radius: 0 14px 14px 0; background: #e8f4ef; padding: 17px 19px; color: #244a43; }
+    .note strong { color: var(--ink); }
+    .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 12px; margin-top: 22px; }
+    .flow-box { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 19px; }
+    .flow-box strong { display: block; margin-bottom: 5px; }
+    .flow-box small { color: var(--muted); }
+    .arrow { display: grid; place-items: center; color: #0e7665; font-weight: 900; font-size: 1.3rem; }
+    .quiz { background: var(--ink); color: white; padding: clamp(22px, 4vw, 42px); border-radius: 24px; box-shadow: var(--shadow); }
+    .quiz .kicker { color: var(--green); }
+    .quiz h2 { margin-bottom: 6px; }
+    .quiz-intro { color: #d4e6e2; margin-top: 0; }
+    .question { padding: 22px 0; border-top: 1px solid rgba(255,255,255,.16); }
+    .question h3 { margin: 0 0 14px; font-size: 1.08rem; }
+    .options { display: grid; gap: 9px; }
+    .option { border: 1px solid #698184; background: rgba(255,255,255,.045); color: white; text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer; }
+    .option:hover:not(:disabled), .option:focus-visible { border-color: var(--green); outline: 2px solid transparent; background: rgba(185,242,139,.1); }
+    .option:disabled { cursor: default; opacity: .8; }
+    .feedback { margin: 13px 0 0; padding: 12px 14px; border-radius: 12px; color: #eaf7f2; background: rgba(255,255,255,.09); }
+    .feedback.good { border-left: 4px solid var(--green); }
+    .feedback.try-again { border-left: 4px solid #ffb29f; }
+    .score { color: var(--green); font-weight: 800; }
+    .quiz-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.16); }
+    .quiz .button.secondary { color: white; }
+    .glossary { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .term { border-top: 3px solid #0e7665; }
+    .term dt { font-weight: 850; margin-bottom: 5px; }
+    .term dd { margin: 0; color: var(--muted); }
+    .safe-list { padding-left: 1.25rem; }
+    .safe-list li { padding: 5px 0; }
+    .next { background: var(--gold); border-radius: 20px; padding: 25px; }
+    footer { padding: 28px 0; background: #e7eee9; color: var(--muted); font-size: .92rem; }
+    footer p { margin: 5px 0; }
+    :focus-visible { outline: 3px solid #128574; outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero { padding: 52px 0 58px; }
+      .grid, .glossary { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); }
+      nav { gap: 12px; }
+      .topbar { align-items: flex-start; padding: 16px 0; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="#top" aria-label="Safe Start home"><span class="brand-mark" aria-hidden="true">S</span><span>Safe Start</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#basics">The basics</a>
+        <a href="#practice">Try a quiz</a>
+        <a href="#safe">Stay safe</a>
+      </nav>
+    </div>
+    <div class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A friendly first step into cybersecurity</div>
+          <h1>You can learn security without being a coder.</h1>
+          <p>Ethical hacking means checking how a system could be misused—with permission—so the people responsible can make it safer. Start by learning what to notice when you use the web every day.</p>
+          <div class="actions">
+            <a class="button" href="#basics">Start the 8-minute lesson <span aria-hidden="true">→</span></a>
+            <a class="button secondary" href="#practice">Try the mini quiz</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="What to expect">
+          <h2>What you need</h2>
+          <div class="promise"><span aria-hidden="true">✓</span><div>No coding or special software</div></div>
+          <div class="promise"><span aria-hidden="true">✓</span><div>Everyday words and familiar examples</div></div>
+          <div class="promise"><span aria-hidden="true">✓</span><div>A few minutes and a curious mind</div></div>
+          <div class="promise"><span aria-hidden="true">✓</span><div>Nothing here contacts or tests a website</div></div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="basics">
+      <div class="section-head">
+        <div class="kicker">01 · The basics</div>
+        <h2>What happens when you open a website?</h2>
+        <p>A website is a conversation. Your browser asks for a page, the website sends it back, and your browser displays it. Security is about making sure the right people can access the right information—and that the conversation is genuine.</p>
+      </div>
+      <div class="flow" aria-label="A simple website conversation">
+        <div class="flow-box"><strong>Your browser</strong><small>You enter an address or tap a link.</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="flow-box"><strong>The website</strong><small>It checks the request and prepares a response.</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="flow-box"><strong>Your screen</strong><small>You see the page and choose what to do next.</small></div>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <article class="card">
+          <div class="number" aria-hidden="true">1</div>
+          <h3>Pause at the address</h3>
+          <p>Look at the actual website name in the address bar. A familiar logo or page design does not prove that the address is genuine.</p>
+        </article>
+        <article class="card">
+          <div class="number" aria-hidden="true">2</div>
+          <h3>Be careful with urgent messages</h3>
+          <p>Messages that pressure you to act quickly or share a password deserve a second look. Open the service using a saved bookmark or an address you already trust.</p>
+        </article>
+        <article class="card">
+          <div class="number" aria-hidden="true">3</div>
+          <h3>Protect your sign-in</h3>
+          <p>Use a different password for each important account. A password manager can remember them. Turn on multi-factor authentication when it is available.</p>
+        </article>
+        <article class="card">
+          <div class="number" aria-hidden="true">4</div>
+          <h3>Notice unusual access</h3>
+          <p>If a page shows information that should belong to someone else, stop. Don’t explore further, save copies, or share it. Report what happened through the site’s official support channel.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="plain-title">
+      <div class="section-head">
+        <div class="kicker">02 · Common words, plain meaning</div>
+        <h2 id="plain-title">Security terms without the jargon</h2>
+        <p>You do not need to memorize these. Just learn the basic idea.</p>
+      </div>
+      <dl class="glossary">
+        <div class="card term"><dt>Phishing</dt><dd>A fake message or page that tries to trick someone into sharing information or taking an unsafe action.</dd></div>
+        <div class="card term"><dt>Multi-factor authentication</dt><dd>A second proof of identity, such as an authenticator prompt, in addition to a password.</dd></div>
+        <div class="card term"><dt>Access control</dt><dd>The rules that decide who can see or change a piece of information.</dd></div>
+        <div class="card term"><dt>Data breach</dt><dd>Private information is accessed or shared by someone who should not have it.</dd></div>
+        <div class="card term"><dt>Vulnerability</dt><dd>A weakness that could let someone use a system in an unintended way.</dd></div>
+        <div class="card term"><dt>Ethical testing</dt><dd>Checking for weaknesses within clear permission and agreed boundaries, then reporting them responsibly.</dd></div>
+      </dl>
+    </section>
+
+    <section id="practice" class="quiz" aria-labelledby="quiz-title">
+      <div class="kicker">03 · Practice with fictional examples</div>
+      <h2 id="quiz-title">What would you do?</h2>
+      <p class="quiz-intro">Choose the safest next step. These examples are made up; the quiz does not open links or contact any site.</p>
+
+      <article class="question" data-correct-feedback="Good call. Urgency and a look-alike address are warning signs. Go to the service through an address you already trust, then contact support if needed." data-wrong-feedback="Pause before acting. Urgency can pressure people into mistakes, and a look-alike address can lead to a fake page. Use an address you already trust.">
+        <h3>1. A message says your account will be closed in ten minutes. The link text looks familiar, but the address has an extra word. What is safest?</h3>
+        <div class="options">
+          <button class="option" type="button" data-correct="true">Open the service using my usual bookmark and check there.</button>
+          <button class="option" type="button" data-correct="false">Click quickly so I don’t lose access.</button>
+          <button class="option" type="button" data-correct="false">Reply with my password and ask if the message is real.</button>
+        </div>
+        <p class="feedback" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="question" data-correct-feedback="Right. Stop, avoid opening or copying anything else, and report the unexpected access to the site’s official support or security contact." data-wrong-feedback="The safest response is to stop exploring and report it. Don’t view more records, download data, or try to prove how far you can get.">
+        <h3>2. A page unexpectedly displays another person’s private information. What should you do?</h3>
+        <div class="options">
+          <button class="option" type="button" data-correct="false">Look through more records to see whether it happens again.</button>
+          <button class="option" type="button" data-correct="true">Stop, don’t copy it, and report it through an official channel.</button>
+          <button class="option" type="button" data-correct="false">Post a screenshot publicly so others can confirm it.</button>
+        </div>
+        <p class="feedback" aria-live="polite" hidden></p>
+      </article>
+
+      <article class="question" data-correct-feedback="Exactly. Never test a real service without clear permission. A training app is made for practice; follow its setup guidance and keep it in a local, isolated environment." data-wrong-feedback="Practice only where you have clear permission. A training app made for learning is a safer choice, and it should be kept separate from the public internet.">
+        <h3>3. You want to learn how website security tests work. Where should you practice?</h3>
+        <div class="options">
+          <button class="option" type="button" data-correct="false">Try things on a random website because it is publicly accessible.</button>
+          <button class="option" type="button" data-correct="true">Use a purpose-built training app in a local, isolated setup.</button>
+          <button class="option" type="button" data-correct="false">Test a friend’s account without telling them first.</button>
+        </div>
+        <p class="feedback" aria-live="polite" hidden></p>
+      </article>
+
+      <div class="quiz-footer">
+        <p class="score" id="score" aria-live="polite">Answered: 0 of 3</p>
+        <button class="button secondary" type="button" id="reset-quiz">Start quiz again</button>
+      </div>
+    </section>
+
+    <section id="safe">
+      <div class="section-head">
+        <div class="kicker">04 · Stay safe</div>
+        <h2>Permission comes first. Every time.</h2>
+        <p>Looking at a public website is different from testing it. Security tests can affect accounts, services, and other people’s information.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Before any hands-on test</h3>
+          <ul class="safe-list">
+            <li>Use a system you own or have clear permission to assess.</li>
+            <li>Know exactly what is allowed and where to stop.</li>
+            <li>Use fictional or training data whenever possible.</li>
+            <li>Stop if you see someone else’s private information.</li>
+            <li>Report concerns privately through the official contact.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>When you are ready for a lab</h3>
+          <p>OWASP Juice Shop is a deliberately vulnerable training app with guided security challenges. Follow its official setup instructions and keep it local and isolated. Do not install a vulnerable training app on a public server.</p>
+          <p style="margin-top:14px"><a href="https://github.com/juice-shop/juice-shop">View the OWASP Juice Shop project <span aria-hidden="true">↗</span></a></p>
+        </article>
+      </div>
+      <div class="note" style="margin-top:18px"><strong>Remember:</strong> If you are not sure you have permission, do not test. Ask first or choose a training environment.</div>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+      <div class="kicker">Your next step</div>
+      <h2 id="next-title">Keep noticing. Keep asking questions.</h2>
+      <p>Start with one habit today: pause before following an unexpected sign-in link. Then turn on multi-factor authentication for an important account. Small steps make the web safer.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Safe Start</strong> is a free beginner lesson. It has no analytics, accounts, or external scripts.</p>
+      <p>It is educational and does not test, scan, or connect to websites.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const questions = [...document.querySelectorAll(".question")];
+      const score = document.querySelector("#score");
+      let answered = 0;
+      let correct = 0;
+
+      function updateScore() {
+        score.textContent = answered === questions.length
+          ? `Finished: ${correct} of ${questions.length} correct.`
+          : `Answered: ${answered} of ${questions.length} · Correct: ${correct}`;
+      }
+
+      questions.forEach((question) => {
+        const feedback = question.querySelector(".feedback");
+        question.querySelectorAll(".option").forEach((button) => {
+          button.addEventListener("click", () => {
+            const isCorrect = button.dataset.correct === "true";
+            answered += 1;
+            if (isCorrect) correct += 1;
+
+            question.querySelectorAll(".option").forEach((option) => {
+              option.disabled = true;
+              if (option.dataset.correct === "true") option.setAttribute("aria-label", option.textContent + " Correct answer");
+            });
+
+            feedback.textContent = isCorrect
+              ? question.dataset.correctFeedback
+              : question.dataset.wrongFeedback;
+            feedback.className = isCorrect ? "feedback good" : "feedback try-again";
+            feedback.hidden = false;
+            updateScore();
+          }, { once: true });
+        });
+      });
+
+      document.querySelector("#reset-quiz").addEventListener("click", () => {
+        questions.forEach((question) => {
+          question.querySelectorAll(".option").forEach((option) => {
+            option.disabled = false;
+            option.removeAttribute("aria-label");
+          });
+          const feedback = question.querySelector(".feedback");
+          feedback.hidden = true;
+          feedback.textContent = "";
+          feedback.className = "feedback";
+        });
+        answered = 0;
+        correct = 0;
+        updateScore();
+        questions[0].querySelector(".option").focus();
+      });
+    })();
+  </script>
+</body>
+</html>
