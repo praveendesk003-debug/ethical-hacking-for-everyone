@@ -16,6 +16,8 @@ The Python collection in [safe_security](safe_security/README.md) is organized b
 - generate a random password locally
 - calculate or compare a local file's SHA-256 hash
 - review a saved copy of response headers
+- review cookie settings from a copied header
+- check a fictional access-control permission table
 - summarize failed sign-ins in a fictional or local CSV log
 
 These examples use Python's standard library. They do not scan, exploit, or probe websites. See [DIRECTORY.md](DIRECTORY.md) for the catalog and [safe_security/README.md](safe_security/README.md) for run instructions.
