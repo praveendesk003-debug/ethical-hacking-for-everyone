@@ -4,7 +4,7 @@ A calm, no-code introduction to web security for people who are new to technolog
 
 ## Open the lesson
 
-Open [index.html](index.html) in a browser. It works offline and needs no installation, account, or coding.
+Open the [live lesson site](https://praveendesk003-debug.github.io/ethical-hacking-for-everyone/) or [index.html](index.html) in a browser. It works offline and needs no installation, account, or coding.
 
 ## What you will learn
 
