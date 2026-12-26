@@ -1,34 +1,42 @@
 # Safe Start: Ethical Hacking for Everyone
 
-A calm, no-code introduction to web security for people who are new to technology. Learn how to notice warning signs, protect your accounts, and understand what ethical security testing means.
+A beginner-friendly cybersecurity learning repo for people who are new to the subject. Start with the no-code lesson, then explore small Python examples when you are ready.
 
-## Open the lesson
+## Start here
 
-Open the [live lesson site](https://praveendesk003-debug.github.io/ethical-hacking-for-everyone/) or [index.html](index.html) in a browser. It works offline and needs no installation, account, or coding.
+Open the [live Safe Start lesson](https://praveendesk003-debug.github.io/ethical-hacking-for-everyone/). It explains everyday web security in plain language and includes a short fictional safety quiz.
 
-## What you will learn
+No coding, install, or account is needed to use the lesson.
 
-- What happens when you visit a website
-- How to pause and check a suspicious link
-- How passwords and multi-factor authentication help protect accounts
-- What common website security problems mean in everyday language
-- How to practice safely and respect permission boundaries
+## Learn by exploring examples
 
-The included quiz uses fictional examples. It does not scan websites, send network requests, collect answers, or store personal information.
+The Python collection in [safe_security](safe_security/README.md) is organized by topic, with one small example per idea:
 
-## A safe rule to remember
+- inspect visible clues in a URL without opening it
+- generate a random password locally
+- calculate or compare a local file's SHA-256 hash
+- review a saved copy of response headers
+- summarize failed sign-ins in a fictional or local CSV log
 
-Only test a system you own or have clear permission to assess. For hands-on practice, use a training app such as [OWASP Juice Shop](https://github.com/juice-shop/juice-shop) in a local, isolated setup. Never put an intentionally vulnerable training app on the public internet.
+These examples use Python's standard library. They do not scan, exploit, or probe websites. See [DIRECTORY.md](DIRECTORY.md) for the catalog and [safe_security/README.md](safe_security/README.md) for run instructions.
 
-## Files
+## Suggested path
 
-- `index.html` — the complete interactive beginner lesson
-- `LICENSE` — MIT License
+1. Read the Safe Start lesson.
+2. Try the quiz and learn the permission rule.
+3. Pick one Python example and read its explanation.
+4. If you choose to run code, use only your own computer and sample data.
+5. For hands-on security testing, use a purpose-built training app in a local, isolated setup.
 
-## Next steps
+## Safety comes first
 
-1. Read through the lesson and try the quiz.
-2. Turn on multi-factor authentication for your important accounts.
-3. When you feel ready, use a deliberately vulnerable training app in a local lab and follow its official setup instructions.
+Only test systems you own or have clear permission to assess. Do not try these ideas on random websites or other people's accounts. Stop and report it if you encounter private information unexpectedly.
 
-This is an educational introduction, not a security scanner or a substitute for professional security advice.
+The examples are for education and defensive learning. They are not a security scanner or a substitute for professional security advice.
+
+## Project map
+
+- index.html — interactive beginner lesson
+- safe_security/ — topic-based Python examples
+- DIRECTORY.md — collection index
+- LICENSE — MIT License
