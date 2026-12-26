@@ -1,0 +1,36 @@
+name: Report confusing content or a site problem
+description: Tell us what was hard to understand or what did not work
+title: "[Feedback]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No coding needed. Please do not include private account data, passwords, or identifying details from a real security incident.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback is this?
+      options:
+        - A lesson is confusing
+        - A quiz answer or explanation is unclear
+        - A link or page is broken
+        - Something is hard to use with a keyboard or screen reader
+        - A Python example is hard to follow
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where did you notice it?
+      placeholder: Page section, file name, or link
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened, or what should be clearer?
+      description: A short description is enough.
+      placeholder: I expected...
+    validations:
+      required: true
