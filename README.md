@@ -30,6 +30,10 @@ These examples use Python's standard library. They do not scan, exploit, or prob
 4. If you choose to run code, use only your own computer and sample data.
 5. For hands-on security testing, use a purpose-built training app in a local, isolated setup.
 
+## Help improve Safe Start
+
+No coding is needed to suggest a topic or report confusing wording. Use the [issue forms](https://github.com/praveendesk003-debug/ethical-hacking-for-everyone/issues/new/choose). Code contributors can read [CONTRIBUTING.md](CONTRIBUTING.md) and browse the [roadmap](ROADMAP.md).
+
 ## Safety comes first
 
 Only test systems you own or have clear permission to assess. Do not try these ideas on random websites or other people's accounts. Stop and report it if you encounter private information unexpectedly.
