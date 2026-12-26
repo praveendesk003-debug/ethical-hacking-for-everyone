@@ -1,0 +1,6 @@
+timestamp,user,result,source
+2026-01-02T09:00:00Z,alex@example.test,FAIL,203.0.113.10
+2026-01-02T09:01:00Z,alex@example.test,FAIL,203.0.113.10
+2026-01-02T09:02:00Z,alex@example.test,SUCCESS,203.0.113.10
+2026-01-02T09:12:00Z,sam@example.test,FAIL,203.0.113.24
+2026-01-02T09:13:00Z,sam@example.test,FAIL,203.0.113.24
