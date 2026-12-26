@@ -1,0 +1,30 @@
+name: Suggest a lesson or example
+description: Suggest a beginner-friendly cybersecurity topic
+title: "[Topic idea]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please suggest a topic that can be explained safely for a beginner. Do not include passwords, private information, or instructions for testing a real system.
+  - type: input
+    id: topic
+    attributes:
+      label: What should we explain?
+      placeholder: For example, how multi-factor authentication works
+    validations:
+      required: true
+  - type: textarea
+    id: learner_question
+    attributes:
+      label: What question should the lesson answer?
+      description: Use everyday language. What would a new learner want to understand?
+      placeholder: I want to know...
+    validations:
+      required: true
+  - type: textarea
+    id: safe_example
+    attributes:
+      label: What fictional or everyday example could help?
+      description: Keep it fictional. Do not include real account or incident details.
+    validations:
+      required: false
